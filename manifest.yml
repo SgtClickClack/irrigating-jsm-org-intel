@@ -1,0 +1,38 @@
+modules:
+  jira:issuePanel:
+    - key: jsm-org-intel-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      viewportSize: medium
+      title: JSM Organization & Requester Intel
+      icon: https://irrigatingintelligence.com/icon
+  trigger:
+    - key: issue-created-enrich
+      function: onIssueCreated
+      events:
+        - avi:jira:created:issue
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: onIssueCreated
+      handler: index.onIssueCreated
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:organization:jira-service-management
+    - write:organization.property:jira-service-management
+    - read:customer:jira-service-management
+    - read:jira-work
+  external:
+    fetch:
+      backend:
+        - https://irrigatingintelligence.com
+app:
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_APP_ID
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256

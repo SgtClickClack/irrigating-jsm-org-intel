@@ -1,0 +1,17 @@
+{
+  "name": "irrigating-jsm-org-intel",
+  "version": "1.0.0",
+  "description": "Pure Atlassian Forge JSM Organization & Requester Intelligence panel powered by Irrigating Intelligence domain, tech stack, and AU KYB APIs.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/verify-forge-org-intel.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/bridge": "^5.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.2.0"
+  },
+  "license": "MIT"
+}
