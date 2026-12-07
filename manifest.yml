@@ -23,6 +23,8 @@ resources:
     path: src/frontend/index.jsx
 permissions:
   scopes:
+    - manage:servicedesk-customer
+    - storage:app
     - read:organization:jira-service-management
     - write:organization.property:jira-service-management
     - read:customer:jira-service-management
@@ -30,9 +32,9 @@ permissions:
   external:
     fetch:
       backend:
-        - https://irrigatingintelligence.com
+        - address: https://irrigatingintelligence.com
 app:
-  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_APP_ID
+  id: ari:cloud:ecosystem::app/24124a4e-df96-4de7-9754-2e3d8f846874
   runtime:
     name: nodejs22.x
     memoryMB: 256
